@@ -9,7 +9,7 @@ import { Button } from "../components/Button/Button";
 import { Logo } from "../components/Logo";
 import { UserBadge } from "../components/UserBadge";
 import { Question, QuestionAction } from "../components/Question/Question";
-import { IconLike } from "../components/Icons";
+import { IconExit, IconLike } from "../components/Icons";
 import { RoomCode } from "../components/RoomCode/Roomcode";
 import { useAuth } from "../hooks/useAuth";
 import { useRoom } from "../hooks/useRoom";
@@ -86,9 +86,15 @@ export function Room() {
           <div>
             <UserBadge />
             <RoomCode code={roomId} />
-            {user && user.id === room.authorId && (
+            {user && user.id === room.authorId ? (
               <Link className="button outlined" to={`/admin/rooms/${roomId}`}>
                 Painel do admin
+              </Link>
+            ) : (
+              // Volta para o início sem encerrar a sessão do Google.
+              <Link className="button outlined leave-room" to="/" title="Sair da sala (você continua logado)">
+                <IconExit />
+                Sair da sala
               </Link>
             )}
           </div>

@@ -1,7 +1,13 @@
 #page-room {
+  min-height: 100vh;
+
   header {
-    padding: 24px;
-    border-bottom: 1px solid #e2e2e2;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 5;
 
     .content {
       max-width: 1120px;
@@ -9,13 +15,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
 
       .logo img {
         max-height: 45px;
         display: block;
       }
+
       > div {
         display: flex;
+        align-items: center;
         gap: 16px;
 
         button,
@@ -33,67 +42,52 @@
   main {
     max-width: 800px;
     margin: 0 auto;
+    padding: 0 24px 64px;
 
     .room-title {
       margin: 32px 0 24px;
       display: flex;
       align-items: center;
-      /* Dark mode */
-      @media (prefers-color-scheme: dark) {
-        h1 {
-          font-family: "Poppins", sans-serif;
-          font-size: 24px;
-          color: #fff;
-        }
-      }
-      /* Light mode */
-      @media (prefers-color-scheme: light) {
-        h1 {
-          font-family: "Poppins", sans-serif;
-          font-size: 24px;
-          color: #29292e;
-        }
+      gap: 16px;
+
+      h1 {
+        font: 700 24px "Poppins", sans-serif;
+        color: var(--text);
+        overflow-wrap: anywhere;
       }
 
       span {
-        margin-left: 16px;
-        background: #e559f9;
-        border-radius: 9999px;
-        padding: 8px 16px;
-        color: #fff;
+        flex-shrink: 0;
+        background: var(--primary-soft);
+        color: var(--primary);
+        border-radius: 999px;
+        padding: 6px 14px;
         font-weight: 500;
         font-size: 14px;
       }
     }
 
     form {
-      /* Dark mode */
-      @media (prefers-color-scheme: dark) {
-        textarea {
-          width: 100%;
-          border: 0;
-          padding: 16px;
-          border-radius: 8px;
-          background: #a8a8b3;
-          box-shadow: 0 2px 12px rgb(0, 0, 0);
-          resize: vertical;
-          min-height: 130px;
+      textarea {
+        width: 100%;
+        min-height: 130px;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: var(--shadow);
+        resize: vertical;
+        line-height: 1.5;
+
+        &::placeholder {
+          color: var(--text-muted);
         }
-        ::placeholder {
-          color: white;
-        }
-      }
-      /* Light mode */
-      @media (prefers-color-scheme: light) {
-        textarea {
-          width: 100%;
-          border: 0;
-          padding: 16px;
-          border-radius: 8px;
-          background: #fefefe;
-          box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-          resize: vertical;
-          min-height: 130px;
+
+        &:focus {
+          outline: none;
+          border-color: var(--primary);
+          box-shadow: 0 0 0 3px var(--primary-soft);
         }
       }
 
@@ -101,6 +95,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 16px;
         margin-top: 16px;
 
         .user-info {
@@ -112,38 +107,28 @@
             height: 32px;
             border-radius: 50%;
           }
-          /* Dark mode */
-          @media (prefers-color-scheme: dark) {
-            span {
-              margin-left: 8px;
-              color: #fefefe;
-              font-weight: 500;
-              font-size: 14px;
-            }
-          }
-          /* Light mode */
-          @media (prefers-color-scheme: light) {
-            span {
-              margin-left: 8px;
-              color: #29292e;
-              font-weight: 500;
-              font-size: 14px;
-            }
+
+          span {
+            margin-left: 8px;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 14px;
           }
         }
 
         > span {
           font-size: 14px;
-          color: #737380;
+          color: var(--text-muted);
           font-weight: 500;
 
           button {
             background: transparent;
             border: 0;
-            color: #835afd;
+            color: var(--primary);
             font-size: 14px;
             font-weight: 500;
-            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 2px;
           }
         }
       }
@@ -153,20 +138,13 @@
       margin-top: 32px;
     }
   }
-}
-
-/* Estados adicionados na revisão: sala encerrada, lista vazia, contagem de votos e telas pequenas. */
-#page-room {
-  main {
-    padding: 0 24px 48px;
-  }
 
   .room-closed {
-    padding: 16px;
-    border-radius: 8px;
-    background: #f4f0ff;
-    border: 1px solid #835afd;
-    color: #29292e;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--danger-soft);
+    border: 1px solid var(--danger);
+    color: var(--text);
     font-weight: 500;
   }
 
@@ -188,42 +166,35 @@
     }
 
     p {
-      color: #737380;
+      color: var(--text-muted);
       font-size: 14px;
       max-width: 320px;
     }
 
     a {
       margin-top: 16px;
-      color: #835afd;
+      color: var(--primary);
       font-weight: 500;
     }
   }
 
-  .like-count {
-    align-self: center;
-    font-size: 14px;
-    color: #737380;
-  }
-
   @media (max-width: 720px) {
-    header .content {
-      flex-direction: column;
-      gap: 16px;
+    header {
+      position: static;
 
-      > div {
-        flex-wrap: wrap;
-        justify-content: center;
+      .content {
+        flex-direction: column;
+
+        > div {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
       }
     }
 
     main .room-title {
       flex-wrap: wrap;
       gap: 8px;
-
-      span {
-        margin-left: 0;
-      }
     }
   }
 }
@@ -234,20 +205,10 @@
   text-overflow: ellipsis;
 }
 
-/* Hover nos elementos clicáveis do topo. */
 .room-code {
   transition: filter 0.2s;
 
   &:hover {
     filter: brightness(0.92);
-  }
-}
-
-#page-room header .logo,
-#page-auth .main-content .logo {
-  transition: opacity 0.2s;
-
-  &:hover {
-    opacity: 0.8;
   }
 }

@@ -13,7 +13,8 @@ Comecei este projeto em 2021, durante a NLW da Rocketseat, e acrescentei por con
 - Login com Google.
 - Criação de sala e código para compartilhar (também aceita colar o link da sala).
 - Perguntas e votos em tempo real, ordenados por destaque e por número de votos.
-- Painel de quem criou a sala: destacar e tirar destaque, marcar como respondida, excluir e encerrar a sala.
+- Painel de quem criou a sala: destacar e tirar destaque, marcar como respondida e reabrir, excluir e encerrar a sala.
+- Cada estado tem cor e selo próprios: roxo para destaque, verde para respondida, vermelho para excluir. Os botões mostram o nome da ação ao passar o mouse.
 - Sala encerrada continua visível, mas não recebe novas perguntas.
 - Modo escuro automático, conforme o sistema operacional, e layout que funciona no celular.
 

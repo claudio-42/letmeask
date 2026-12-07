@@ -8,7 +8,6 @@ import { NewRoom } from "./pages/NewRoom";
 import { Room } from "./pages/Room";
 import { AdminRoom } from "./pages/AdminRoom";
 import { NotFound } from "./pages/NotFound";
-
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
 export function App() {

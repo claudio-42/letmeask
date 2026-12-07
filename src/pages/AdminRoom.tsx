@@ -3,15 +3,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import { ref, remove, update } from "firebase/database";
 import { toast } from "react-toastify";
 
-import deleteImg from "../assets/images/delete.svg";
-import checkImg from "../assets/images/check.svg";
-import answerImg from "../assets/images/answer.svg";
 import emptyImg from "../assets/images/empty-questions.svg";
 
 import { Button } from "../components/Button/Button";
 import { Logo } from "../components/Logo";
 import { UserBadge } from "../components/UserBadge";
-import { Question } from "../components/Question/Question";
+import { Question, QuestionAction } from "../components/Question/Question";
+import { IconCheck, IconLike, IconStar, IconTrash, IconUndo } from "../components/Icons";
 import { RoomCode } from "../components/RoomCode/Roomcode";
 import { useAuth } from "../hooks/useAuth";
 import { useRoom } from "../hooks/useRoom";
@@ -69,6 +67,13 @@ export function AdminRoom() {
     await run(
       update(ref(database, `rooms/${roomId}/questions/${questionId}`), { isAnswered: true, isHighlighted: false }),
       "Não foi possível marcar como respondida."
+    );
+  }
+
+  async function handleReopenQuestion(questionId: string) {
+    await run(
+      update(ref(database, `rooms/${roomId}/questions/${questionId}`), { isAnswered: false }),
+      "Não foi possível reabrir a pergunta."
     );
   }
 
@@ -131,32 +136,37 @@ export function AdminRoom() {
                 isHighlighted={question.isHighlighted}
               >
                 {question.likeCount > 0 && (
-                  <span className="like-count">
-                    {question.likeCount} {question.likeCount === 1 ? "voto" : "votos"}
+                  <span className="like-count" title={`${question.likeCount} voto(s)`}>
+                    <IconLike width={18} height={18} />
+                    {question.likeCount}
                   </span>
                 )}
-                {!question.isAnswered && (
+                {question.isAnswered ? (
+                  <QuestionAction label="Reabrir pergunta" onClick={() => handleReopenQuestion(question.id)}>
+                    <IconUndo />
+                  </QuestionAction>
+                ) : (
                   <>
-                    <button
-                      type="button"
-                      title="Marcar como respondida"
+                    <QuestionAction
+                      label="Marcar como respondida"
+                      variant="success"
                       onClick={() => handleCheckQuestionAsAnswered(question.id)}
                     >
-                      <img src={checkImg} alt="Marcar pergunta como respondida" />
-                    </button>
-                    <button
-                      type="button"
-                      title={question.isHighlighted ? "Tirar destaque" : "Destacar"}
-                      aria-pressed={question.isHighlighted}
+                      <IconCheck />
+                    </QuestionAction>
+                    <QuestionAction
+                      label={question.isHighlighted ? "Tirar destaque" : "Destacar pergunta"}
+                      variant="highlight"
+                      active={question.isHighlighted}
                       onClick={() => handleToggleHighlight(question.id, question.isHighlighted)}
                     >
-                      <img src={answerImg} alt="Dar destaque à pergunta" />
-                    </button>
+                      <IconStar filled={question.isHighlighted} />
+                    </QuestionAction>
                   </>
                 )}
-                <button type="button" title="Excluir" onClick={() => handleDeleteQuestion(question.id)}>
-                  <img src={deleteImg} alt="Remover pergunta" />
-                </button>
+                <QuestionAction label="Excluir pergunta" variant="danger" onClick={() => handleDeleteQuestion(question.id)}>
+                  <IconTrash />
+                </QuestionAction>
               </Question>
             ))}
           </div>

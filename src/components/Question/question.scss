@@ -1,190 +1,197 @@
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-  .question {
-    background: #29292e;
-    border-radius: 8px;
-    border: 1px solid #c5c3ca8f;
-    padding: 24px;
+.question {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, background-color 0.2s, opacity 0.2s;
 
-    & + .question {
-      margin-top: 8px;
+  & + .question {
+    margin-top: 12px;
+  }
+
+  p {
+    color: var(--text);
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  // Em destaque: borda e fundo roxos, faixa lateral para chamar atenção.
+  &.highlighted {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    box-shadow: inset 4px 0 0 var(--primary), var(--shadow);
+  }
+
+  // Respondida: faixa verde e conteúdo esmaecido, para sair do foco sem sumir.
+  &.answered {
+    background: var(--surface-muted);
+    border-color: var(--border);
+    box-shadow: inset 4px 0 0 var(--success);
+
+    p,
+    .user-info {
+      opacity: 0.65;
     }
+  }
 
-    &.highlighted {
-      background: #f4f0ff;
-      border: 1px solid #835afd;
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
 
-      // No modo escuro o texto claro sumia no fundo claro do destaque.
-      p,
-      footer .user-info span {
-        color: #29292e !important;
-      }
-    }
-
-    &.answered {
-      background: #a8a8b3;
-    }
-
-    p {
-      color: #f4f0ff;
-    }
-
-    footer {
+    .user-info {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-top: 24px;
+      min-width: 0;
 
-      .user-info {
-        display: flex;
-        align-items: center;
-
-        img {
-          width: 32px;
-          height: 32px;
-          border-radius: 50%;
-        }
-
-        /* Light mode */
-        @media (prefers-color-scheme: light) {
-          span {
-            margin-left: 8px;
-            color: #737380;
-            font-size: 14px;
-          }
-        }
-        /* Dark mode */
-        @media (prefers-color-scheme: dark) {
-          span {
-            margin-left: 8px;
-            color: #f4f0ff;
-            font-size: 14px;
-          }
-        }
+      img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        flex-shrink: 0;
       }
 
-      > div {
-        display: flex;
-        gap: 16px;
-      }
-
-      button {
-        border: 0;
-        background: transparent;
-        cursor: pointer;
-        transition: filter 0.2s, transform 0.1s;
-        display: flex;
-        align-items: center;
-        padding: 4px;
-        border-radius: 6px;
-
-        &.like-button {
-          display: flex;
-          align-items: flex-end;
-          color: #737380;
-          gap: 8px;
-
-          &.liked {
-            color: #835afd;
-
-            svg path {
-              stroke: #835afd;
-            }
-          }
-        }
-        &:hover {
-          filter: brightness(0.5);
-        }
+      span {
+        margin-left: 8px;
+        color: var(--text-muted);
+        font-size: 14px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
     }
   }
 }
 
-/* Light mode */
-@media (prefers-color-scheme: light) {
-  .question {
-    background: #fefefe;
-    border-radius: 8px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-    padding: 24px;
+.question-badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
 
-    & + .question {
-      margin-top: 8px;
-    }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
 
-    &.highlighted {
-      background: #f4f0ff;
-      border: 1px solid #835afd;
+  &.badge-highlight {
+    background: var(--primary);
+    color: var(--on-color);
+  }
 
-      footer .user-info span {
-        color: #29292e;
-      }
-    }
+  &.badge-answered {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+}
 
-    &.answered {
-      background: #dbdcdd;
-    }
+.question-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
 
-    p {
-      color: #29292e;
-    }
+.like-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
 
-    footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 24px;
+// Botões de ação: círculo neutro, ganham a cor da ação no hover e ficam preenchidos quando ativos.
+.question-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
 
-      .user-info {
-        display: flex;
-        align-items: center;
+  &:hover {
+    background: var(--surface-muted);
+    color: var(--text);
+  }
 
-        img {
-          width: 32px;
-          height: 32px;
-          border-radius: 50%;
-        }
+  &.variant-success:hover {
+    background: var(--success-soft);
+    color: var(--success);
+  }
 
-        span {
-          margin-left: 8px;
-          color: #737380;
-          font-size: 14px;
-        }
-      }
+  &.variant-highlight:hover,
+  &.variant-highlight.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
 
-      > div {
-        display: flex;
-        gap: 16px;
-      }
+  &.variant-danger:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
 
-      button {
-        border: 0;
-        background: transparent;
-        cursor: pointer;
-        transition: filter 0.2s, transform 0.1s;
-        display: flex;
-        align-items: center;
-        padding: 4px;
-        border-radius: 6px;
+  &.active {
+    color: var(--primary);
+  }
 
-        &.like-button {
-          display: flex;
-          align-items: flex-end;
-          color: #737380;
-          gap: 8px;
+  // Dica com o nome da ação, sem depender do title do navegador.
+  &[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #1d1d22;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s, transform 0.15s;
+    z-index: 2;
+  }
 
-          &.liked {
-            color: #835afd;
+  &[data-tooltip]:hover::after,
+  &[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
 
-            svg path {
-              stroke: #835afd;
-            }
-          }
-        }
-        &:hover {
-          filter: brightness(0.5);
-        }
-      }
-    }
+// Votar como participante.
+.like-button {
+  &.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+}
+
+@media (max-width: 520px) {
+  .question footer {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

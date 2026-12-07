@@ -53,20 +53,47 @@ img {
   max-width: 100%;
 }
 
-/* Light mode */
-@media (prefers-color-scheme: light) {
-  body {
-    background: #f8f8f8;
-    color: #29292e;
+/* Cores do tema. Os estados das perguntas usam sempre as mesmas cores:
+   roxo para destaque, verde para respondida e vermelho para excluir. */
+:root {
+  --bg: #f8f8f8;
+  --surface: #ffffff;
+  --surface-muted: #f1f2f4;
+  --border: #e2e2e7;
+  --text: #29292e;
+  --text-muted: #737380;
+  --primary: #835afd;
+  --primary-soft: #f4f0ff;
+  --success: #16a34a;
+  --success-soft: #ecfdf3;
+  --danger: #e73f5d;
+  --danger-soft: #fdecef;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  --on-color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #29292e;
+    --surface: #33333a;
+    --surface-muted: #2e2e34;
+    --border: #45454f;
+    --text: #f4f4f6;
+    --text-muted: #a8a8b3;
+    --primary: #9b7bff;
+    --primary-soft: rgba(131, 90, 253, 0.16);
+    --success: #34d17a;
+    --success-soft: rgba(22, 163, 74, 0.15);
+    --danger: #ff6b85;
+    --danger-soft: rgba(231, 63, 93, 0.16);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    --on-color: #1d1d22;
   }
 }
 
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #29292e;
-    color: #f8f8f8;
-  }
+body {
+  background: var(--bg);
+  color: var(--text);
 }
 
 .logo {

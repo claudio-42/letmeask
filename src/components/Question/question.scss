@@ -72,7 +72,11 @@
         border: 0;
         background: transparent;
         cursor: pointer;
-        transition: filter(0.2);
+        transition: filter 0.2s, transform 0.1s;
+        display: flex;
+        align-items: center;
+        padding: 4px;
+        border-radius: 6px;
 
         &.like-button {
           display: flex;
@@ -157,7 +161,11 @@
         border: 0;
         background: transparent;
         cursor: pointer;
-        transition: filter(0.2);
+        transition: filter 0.2s, transform 0.1s;
+        display: flex;
+        align-items: center;
+        padding: 4px;
+        border-radius: 6px;
 
         &.like-button {
           display: flex;

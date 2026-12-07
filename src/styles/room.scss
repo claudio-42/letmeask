@@ -233,3 +233,21 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Hover nos elementos clicáveis do topo. */
+.room-code {
+  transition: filter 0.2s;
+
+  &:hover {
+    filter: brightness(0.92);
+  }
+}
+
+#page-room header .logo,
+#page-auth .main-content .logo {
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}

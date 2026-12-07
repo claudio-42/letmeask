@@ -11,6 +11,48 @@ textarea {
   font: 400 16px "Roboto", sans-serif;
 }
 
+/* Interação: mãozinha no hover, efeito ao clicar e foco visível para quem usa teclado. */
+button,
+a,
+[role="button"] {
+  cursor: pointer;
+  transition: filter 0.2s, opacity 0.2s, transform 0.1s, background-color 0.2s;
+}
+
+button:not(:disabled):active,
+a:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #835afd;
+  outline-offset: 2px;
+}
+
+input,
+textarea {
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:focus {
+    border-color: #835afd;
+  }
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
 /* Light mode */
 @media (prefers-color-scheme: light) {
   body {
@@ -24,5 +66,13 @@ textarea {
   body {
     background-color: #29292e;
     color: #f8f8f8;
+  }
+}
+
+.logo {
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.8;
   }
 }

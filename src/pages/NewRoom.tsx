@@ -7,6 +7,7 @@ import illustrationImg from "../assets/images/illustration.svg";
 
 import { Button } from "../components/Button/Button";
 import { Logo } from "../components/Logo";
+import { UserBadge } from "../components/UserBadge";
 import { useAuth } from "../hooks/useAuth";
 import { database } from "../services/firebase";
 
@@ -57,6 +58,7 @@ export function NewRoom() {
       <main>
         <div className="main-content">
           <Logo className="logo" />
+          <UserBadge />
           <h2>Criar uma nova sala</h2>
           <form onSubmit={handleCreateRoom}>
             <input

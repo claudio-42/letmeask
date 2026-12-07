@@ -8,6 +8,7 @@ import googleIconImg from "../assets/images/google-icon.svg";
 
 import { Button } from "../components/Button/Button";
 import { Logo } from "../components/Logo";
+import { UserBadge } from "../components/UserBadge";
 import { useAuth } from "../hooks/useAuth";
 import { database, isValidRoomCode } from "../services/firebase";
 
@@ -70,6 +71,7 @@ export function Home() {
       <main>
         <div className="main-content">
           <Logo className="logo" />
+          <UserBadge />
           <button onClick={handleCreateRoom} className="create-room">
             <img src={googleIconImg} alt="" />
             {user ? "Criar uma nova sala" : "Crie sua sala com o Google"}

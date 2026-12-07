@@ -59,7 +59,9 @@ export function AuthContextProvider({ children }: AuthContextProviderProps) {
       return signedIn;
     } catch (error) {
       const code = (error as { code?: string }).code;
-      if (code !== "auth/popup-closed-by-user" && code !== "auth/cancelled-popup-request") {
+      if (code === "auth/popup-blocked") {
+        toast.warn("O navegador bloqueou a janela de login. Permita pop-ups para este site e tente de novo.");
+      } else if (code !== "auth/popup-closed-by-user" && code !== "auth/cancelled-popup-request") {
         toast.error("Não foi possível entrar com o Google. Tente novamente.");
         console.error(error);
       }

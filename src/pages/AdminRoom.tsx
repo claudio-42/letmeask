@@ -10,6 +10,7 @@ import emptyImg from "../assets/images/empty-questions.svg";
 
 import { Button } from "../components/Button/Button";
 import { Logo } from "../components/Logo";
+import { UserBadge } from "../components/UserBadge";
 import { Question } from "../components/Question/Question";
 import { RoomCode } from "../components/RoomCode/Roomcode";
 import { useAuth } from "../hooks/useAuth";
@@ -88,6 +89,7 @@ export function AdminRoom() {
         <div className="content">
           <Logo className="logo" />
           <div>
+            <UserBadge />
             <RoomCode code={roomId} />
             {room.endedAt ? (
               <Button isOutlined disabled>

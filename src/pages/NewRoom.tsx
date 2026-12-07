@@ -1,71 +1,78 @@
-import { Link, useHistory } from "react-router-dom";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { push, ref } from "firebase/database";
+import { toast } from "react-toastify";
 
 import illustrationImg from "../assets/images/illustration.svg";
-import logoImg from "../assets/images/logo.svg";
-import logoImgDark from "../assets/images/logo-dark.svg";
 
-import "../styles/auth.scss";
 import { Button } from "../components/Button/Button";
+import { Logo } from "../components/Logo";
+import { useAuth } from "../hooks/useAuth";
 import { database } from "../services/firebase";
 
-import { useAuth } from "../hooks/useAuth";
+import "../styles/auth.scss";
 
 export function NewRoom() {
-  const { user } = useAuth();
-  const history = useHistory();
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
   const [newRoom, setNewRoom] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  // Só quem está logado cria sala.
+  useEffect(() => {
+    if (!loading && !user) {
+      navigate("/", { replace: true });
+    }
+  }, [loading, user, navigate]);
 
   async function handleCreateRoom(event: FormEvent) {
     event.preventDefault();
 
-    if (newRoom.trim() === "") {
+    const title = newRoom.trim();
+    if (!title || !user) {
       return;
     }
 
-    const roomRef = database.ref("rooms");
-
-    const firebaseRoom = await roomRef.push({
-      title: newRoom,
-      authorId: user?.id,
-    });
-
-    history.push(`/admin/rooms/${firebaseRoom.key}`);
+    setSaving(true);
+    try {
+      const firebaseRoom = await push(ref(database, "rooms"), {
+        title,
+        authorId: user.id,
+      });
+      navigate(`/admin/rooms/${firebaseRoom.key}`);
+    } catch (error) {
+      console.error(error);
+      toast.error("Não foi possível criar a sala.");
+      setSaving(false);
+    }
   }
 
   return (
     <div id="page-auth">
       <aside>
-        <img
-          src={illustrationImg}
-          alt="Ilustração simbolizando perguntas e respostas"
-        />
-        <strong>Crie salas de Q&amp;A ao-vivo</strong>
-        <p>Tire as dúvidas da sua audiência em tempo-real</p>
+        <img src={illustrationImg} alt="Ilustração simbolizando perguntas e respostas" />
+        <strong>Crie salas de Q&amp;A ao vivo</strong>
+        <p>Tire as dúvidas da sua audiência em tempo real</p>
       </aside>
       <main>
         <div className="main-content">
-          <img
-            src={
-              window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? logoImgDark
-                : logoImg
-            }
-            alt="Letmeask"
-            onClick={() => history.push("/")}
-          />
+          <Logo className="logo" />
           <h2>Criar uma nova sala</h2>
           <form onSubmit={handleCreateRoom}>
             <input
               type="text"
               placeholder="Nome da sala"
+              aria-label="Nome da sala"
+              maxLength={100}
               onChange={(event) => setNewRoom(event.target.value)}
               value={newRoom}
             />
-            <Button type="submit">Criar sala</Button>
+            <Button type="submit" disabled={saving || !newRoom.trim()}>
+              {saving ? "Criando..." : "Criar sala"}
+            </Button>
           </form>
           <p>
-            Para entrar em uma sala existente clique <Link to="/">aqui</Link>
+            Quer entrar em uma sala existente? <Link to="/">Clique aqui</Link>
           </p>
         </div>
       </main>

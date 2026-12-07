@@ -14,8 +14,10 @@
       background: #f4f0ff;
       border: 1px solid #835afd;
 
+      // No modo escuro o texto claro sumia no fundo claro do destaque.
+      p,
       footer .user-info span {
-        color: #29292e;
+        color: #29292e !important;
       }
     }
 

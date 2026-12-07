@@ -1,17 +1,22 @@
 {
   "rules": {
     "rooms": {
-      ".read": false,
-      ".write": "auth != null",
       "$roomId": {
         ".read": true,
-        ".write": "auth != null && (!data.exists() || data.child('authorId').val() == auth.id)",
+        ".write": "auth != null && ((!data.exists() && newData.child('authorId').val() === auth.uid) || data.child('authorId').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['title', 'authorId']) && newData.child('title').isString() && newData.child('title').val().length > 0 && newData.child('title').val().length <= 100",
+        "endedAt": {
+          ".validate": "newData.isString()"
+        },
         "questions": {
-          ".read": true,
-          ".write": "auth != null && (!data.exists() || data.parent().child('authorId').val() == auth.id)",
-          "likes": {
-            ".read": true,
-            ".write": "auth != null && (!data.exists() || data.child('authorId').val() == auth.id)"
+          "$questionId": {
+            ".write": "auth != null && !data.exists() && newData.exists() && !root.child('rooms').child($roomId).child('endedAt').exists()",
+            ".validate": "newData.hasChildren(['content', 'author', 'isAnswered', 'isHighlighted']) && newData.child('content').isString() && newData.child('content').val().length > 0 && newData.child('content').val().length <= 1000 && newData.child('isAnswered').isBoolean() && newData.child('isHighlighted').isBoolean()",
+            "likes": {
+              "$likeId": {
+                ".write": "auth != null && ((!data.exists() && newData.child('authorId').val() === auth.uid) || (data.child('authorId').val() === auth.uid && !newData.exists()))"
+              }
+            }
           }
         }
       }

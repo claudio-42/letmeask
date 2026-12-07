@@ -1,9 +1,15 @@
-import firebase from "firebase";
+import { createContext, ReactNode, useEffect, useState } from "react";
+import {
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut as firebaseSignOut,
+  User as FirebaseUser,
+} from "firebase/auth";
+import { toast } from "react-toastify";
 
-import { useEffect, useState, createContext, ReactNode } from "react";
-import { auth } from "../services/firebase";
+import { auth, googleProvider } from "../services/firebase";
 
-type User = {
+export type User = {
   id: string;
   name: string;
   avatar: string;
@@ -11,7 +17,9 @@ type User = {
 
 type AuthContextType = {
   user: User | undefined;
-  signInWithGoogle: () => Promise<void>;
+  loading: boolean;
+  signInWithGoogle: () => Promise<User | undefined>;
+  signOut: () => Promise<void>;
 };
 
 type AuthContextProviderProps = {
@@ -20,54 +28,53 @@ type AuthContextProviderProps = {
 
 export const AuthContext = createContext({} as AuthContextType);
 
-export function AuthContextProvider(props: AuthContextProviderProps) {
+function toUser(user: FirebaseUser): User {
+  const name = user.displayName || user.email || "Usuário";
+  return {
+    id: user.uid,
+    name,
+    // Contas sem foto recebem um avatar com as iniciais, em vez de quebrar o login.
+    avatar:
+      user.photoURL ||
+      `https://ui-avatars.com/api/?background=835afd&color=fff&name=${encodeURIComponent(name)}`,
+  };
+}
+
+export function AuthContextProvider({ children }: AuthContextProviderProps) {
   const [user, setUser] = useState<User>();
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = auth.onAuthStateChanged((user) => {
-      if (user) {
-        const { displayName, photoURL, uid } = user;
-
-        if (!displayName || !photoURL) {
-          throw new Error("Missing information from Google Account");
-        }
-
-        setUser({
-          id: uid,
-          name: displayName,
-          avatar: photoURL,
-        });
-      }
+    return onAuthStateChanged(auth, (firebaseUser) => {
+      setUser(firebaseUser ? toUser(firebaseUser) : undefined);
+      setLoading(false);
     });
-
-    return () => {
-      unsubscribe();
-    };
   }, []);
 
   async function signInWithGoogle() {
-    const provider = new firebase.auth.GoogleAuthProvider();
-
-    const result = await auth.signInWithPopup(provider);
-
-    if (result.user) {
-      const { displayName, photoURL, uid } = result.user;
-
-      if (!displayName || !photoURL) {
-        throw new Error("Missing information from Google Account");
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const signedIn = toUser(result.user);
+      setUser(signedIn);
+      return signedIn;
+    } catch (error) {
+      const code = (error as { code?: string }).code;
+      if (code !== "auth/popup-closed-by-user" && code !== "auth/cancelled-popup-request") {
+        toast.error("Não foi possível entrar com o Google. Tente novamente.");
+        console.error(error);
       }
-
-      setUser({
-        id: uid,
-        name: displayName,
-        avatar: photoURL,
-      });
+      return undefined;
     }
   }
 
+  async function signOut() {
+    await firebaseSignOut(auth);
+    setUser(undefined);
+  }
+
   return (
-    <AuthContext.Provider value={{ user, signInWithGoogle }}>
-      {props.children}
+    <AuthContext.Provider value={{ user, loading, signInWithGoogle, signOut }}>
+      {children}
     </AuthContext.Provider>
   );
 }

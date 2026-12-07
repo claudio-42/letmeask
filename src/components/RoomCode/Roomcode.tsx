@@ -1,34 +1,30 @@
+import { toast } from "react-toastify";
+
 import copyImg from "../../assets/images/copy.svg";
 
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-
-import "../RoomCode/room-code.scss";
+import "./room-code.scss";
 
 type RoomCodeProps = {
   code: string;
 };
 
-export function RoomCode(props: RoomCodeProps) {
-  function copyAndToast() {
-    copyRoomCodeToClipboard();
-    notify();
-  }
-
-  const notify = () => toast("Código da sala copiado!");
-
-  function copyRoomCodeToClipboard() {
-    navigator.clipboard.writeText(props.code);
+export function RoomCode({ code }: RoomCodeProps) {
+  async function copyRoomCode() {
+    try {
+      await navigator.clipboard.writeText(code);
+      toast.success("Código da sala copiado!");
+    } catch {
+      toast.error("Não foi possível copiar. Selecione o código e copie manualmente.");
+    }
   }
 
   return (
-    <button className="room-code" onClick={copyAndToast}>
+    <button className="room-code" onClick={copyRoomCode} title="Copiar código da sala">
       <div>
-        <img src={copyImg} alt="Copy room code" />
+        <img src={copyImg} alt="Copiar código da sala" />
       </div>
       <span>
-        {" "}
-        <strong>Sala</strong> #{props.code}
+        <strong>Sala</strong> #{code}
       </span>
     </button>
   );

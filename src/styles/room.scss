@@ -10,18 +10,21 @@
       justify-content: space-between;
       align-items: center;
 
-      > img {
+      .logo img {
         max-height: 45px;
-      }
-      img:hover {
-        cursor: pointer;
+        display: block;
       }
       > div {
         display: flex;
         gap: 16px;
 
-        button {
+        button,
+        a.button {
           height: 40px;
+        }
+
+        a.button {
+          text-decoration: none;
         }
       }
     }
@@ -150,4 +153,83 @@
       margin-top: 32px;
     }
   }
+}
+
+/* Estados adicionados na revisão: sala encerrada, lista vazia, contagem de votos e telas pequenas. */
+#page-room {
+  main {
+    padding: 0 24px 48px;
+  }
+
+  .room-closed {
+    padding: 16px;
+    border-radius: 8px;
+    background: #f4f0ff;
+    border: 1px solid #835afd;
+    color: #29292e;
+    font-weight: 500;
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 64px;
+    gap: 8px;
+
+    img {
+      max-width: 150px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font: 700 18px "Poppins", sans-serif;
+    }
+
+    p {
+      color: #737380;
+      font-size: 14px;
+      max-width: 320px;
+    }
+
+    a {
+      margin-top: 16px;
+      color: #835afd;
+      font-weight: 500;
+    }
+  }
+
+  .like-count {
+    align-self: center;
+    font-size: 14px;
+    color: #737380;
+  }
+
+  @media (max-width: 720px) {
+    header .content {
+      flex-direction: column;
+      gap: 16px;
+
+      > div {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    main .room-title {
+      flex-wrap: wrap;
+      gap: 8px;
+
+      span {
+        margin-left: 0;
+      }
+    }
+  }
+}
+
+.room-code span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
